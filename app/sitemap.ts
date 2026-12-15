@@ -3,7 +3,7 @@ import { siteUrl } from "@/lib/site-url";
 import { projects } from "@/lib/content/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/about", "/work", "/process", "/contact"].map((route) => ({
+  const staticRoutes = ["", "/about", "/work", "/creative", "/process", "/contact"].map((route) => ({
     url: `${siteUrl}${route}`,
     lastModified: new Date(),
   }));

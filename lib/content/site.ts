@@ -19,7 +19,8 @@ export const siteSettings: SiteSettings = {
 
 export const navLinks: NavLink[] = [
   { label: "About", href: "/about" },
-  { label: "Work", href: "/work" },
+  { label: "Web Projects", href: "/work" },
+  { label: "Creative", href: "/creative" },
   { label: "Process", href: "/process" },
   { label: "Contact", href: "/contact" },
 ];

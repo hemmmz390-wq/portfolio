@@ -1,0 +1,135 @@
+.page {
+  --ink: #100f1c;
+  --paper: #fff5ed;
+  --pink: #ff73b9;
+  --cyan: #78ffee;
+  --yellow: #ffe46b;
+  isolation: isolate;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  overflow: clip;
+  min-height: clamp(23rem, 63vw, 43rem);
+  border: 2px solid var(--pink);
+  background: #271742;
+  box-shadow: 6px 6px 0 #55c9be;
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.hero::before,
+.hero::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.hero::before {
+  background: linear-gradient(160deg, #391a5599 0%, transparent 44%, #100f1c 92%),
+    linear-gradient(90deg, #100f1ceb, #100f1c20 80%);
+}
+
+.hero::after {
+  opacity: .38;
+  background: radial-gradient(circle, #ff73b9 1px, transparent 1.8px) 0 0 / 7px 7px;
+  mask-image: linear-gradient(140deg, #000, transparent 64%);
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.25rem, 5vw, 5rem);
+}
+
+.title {
+  position: relative;
+  width: fit-content;
+  color: var(--paper);
+  font-family: var(--font-league-spartan), sans-serif;
+  font-size: clamp(2.85rem, 12vw, 12rem);
+  font-weight: 800;
+  line-height: .82;
+  letter-spacing: -.065em;
+  text-transform: uppercase;
+  text-shadow: -2px 1px var(--cyan), 3px -1px var(--pink);
+}
+
+.glitch {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  color: var(--cyan);
+  clip-path: inset(42% 0 38%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glitch {
+    animation: misregister 520ms steps(1, end) 150ms both;
+  }
+}
+
+@keyframes misregister {
+  0%, 100% { opacity: 0; transform: translateX(0); }
+  18% { opacity: 1; transform: translateX(4px); }
+  36% { opacity: 0; }
+  62% { opacity: 1; transform: translateX(-3px); clip-path: inset(62% 0 20%); }
+  82% { opacity: 0; }
+}
+
+.caption {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: .45rem .75rem;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.directory {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.directory a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem .9rem;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.directory a:hover,
+.directory a:focus-visible {
+  background: var(--cyan);
+  color: var(--ink);
+}
+
+.directory a:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 4px;
+}
+
+.panel {
+  --accent: var(--cyan);
+  position: relative;
+  border-top: 2px solid var(--accent);
+  padding-top: 2rem;
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, #ffffff15 6px 7px) right top / min(24%, 10rem) 1.25rem no-repeat;
+}
+
+.posters { --accent: var(--yellow); }
+.social { --accent: var(--pink); }
